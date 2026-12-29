@@ -52,7 +52,7 @@
     .ticker {
       background: #000000;
       color: #00f5d4;
-      padding: 8px 14px;
+      padding: 10px 14px;
       font-size: 0.95rem;
       border-bottom: 2px solid #00f5d4;
       text-align: center;
@@ -94,12 +94,6 @@
       max-width: 500px;
       margin: 10px auto;
       display: block;
-    }
-
-    .stream-note {
-      font-size: 0.85rem;
-      color: #adb5bd;
-      margin-top: 8px;
     }
 
     .grid-two {
@@ -160,22 +154,18 @@
       <p>Variety Hits from the 50s to the 2000s &amp; Today • Old Bayside, Queens, NY</p>
     </header>
 
-    <div class="ticker">
-      ON AIR NOW: Streaming 24/7 via Zeno.FM • English, Spanish &amp; Japanese Variety Mix
+    <div class="ticker" id="now-playing">
+      ON AIR NOW: Loading current track...
     </div>
 
     <main>
       <section class="card player-box">
         <h2>Listen Live</h2>
         <p>Click play below to tune in to WDEE FM live.</p>
-        <!-- Replace YOUR_ZENO_STREAM_URL below with your direct Zeno.FM stream link -->
         <audio controls preload="none">
-          <source src="YOUR_ZENO_STREAM_URL" type="audio/mpeg" />
+          <source src="https://zeno.fm" type="audio/mpeg" />
           Your browser does not support the audio player.
         </audio>
-        <p class="stream-note">
-          Tip: Paste your direct Zeno.FM stream URL (ending in <code>/source</code> or your mount link) into the code above.
-        </p>
       </section>
 
       <div class="grid-two">
@@ -210,5 +200,22 @@
       &copy; 2026 WDEE FM (Wedee5133fm) • Old Bayside, Queens, NY
     </footer>
   </div>
+
+  <script>
+    const mountId = "8br78fp6rrhvv";
+    const ticker = document.getElementById("now-playing");
+    const eventSource = new EventSource(`https://zeno.fm{mountId}`);
+
+    eventSource.onmessage = function(event) {
+      const data = JSON.parse(event.data);
+      if (data.streamTitle) {
+        ticker.textContent = "ON AIR NOW: " + data.streamTitle;
+      }
+    };
+
+    eventSource.onerror = function() {
+      ticker.textContent = "ON AIR NOW: Streaming 24/7 via Zeno.FM • English, Spanish & Japanese Variety Mix";
+    };
+  </script>
 </body>
 </html>
