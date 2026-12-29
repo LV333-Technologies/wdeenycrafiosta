@@ -163,7 +163,7 @@
         <h2>Listen Live</h2>
         <p>Click play below to tune in to WDEE FM live.</p>
         <audio controls preload="none">
-          <source src="https://zeno.fm" type="audio/mpeg" />
+          <source src="https://stream.zeno.fm/8br78fp6rrhvv" type="audio/mpeg" />
           Your browser does not support the audio player.
         </audio>
       </section>
@@ -204,7 +204,7 @@
   <script>
     const mountId = "8br78fp6rrhvv";
     const ticker = document.getElementById("now-playing");
-    const eventSource = new EventSource(`https://zeno.fm{mountId}`);
+    const eventSource = new EventSource(`https://zeno.fm{8br78fp6rrhvv}`);
 
     eventSource.onmessage = function(event) {
       const data = JSON.parse(event.data);
