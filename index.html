@@ -162,7 +162,9 @@
       <section class="card player-box">
         <h2>Listen Live</h2>
         <p>Click play below to tune in to WDEE FM live.</p>
-               <audio id="radio-player" controls preload="none"></audio>
+                       <audio id="radio-player"></audio>
+        <button class="btn" id="play-btn" type="button">▶ Listen Live</button>
+
                </section>
 
       <div class="grid-two">
@@ -214,32 +216,44 @@
       ticker.textContent = "ON AIR NOW: Streaming 24/7 via Zeno.FM • English, Spanish & Japanese Variety Mix";
     };
 
-    const player = document.getElementById("radio-player");
-const streamUrl = "https://stream.zeno.fm/8br78fp6rrhvv";
+      const player = document.getElementById("radio-player");
+    const playBtn = document.getElementById("play-btn");
+    const streamUrl = "https://stream.zeno.fm/8br78fp6rrhvv";
+    let isPlaying = false;
 
-function loadStream() {
-  if (!player.src) {
-    player.src = streamUrl + "?nocache=" + Date.now();
-    player.load();
-    player.play().catch(() => {});
-  }
-}
+    function startStream() {
+      player.src = streamUrl + "?nocache=" + Date.now();
+      player.load();
+      player.play().then(() => {
+        isPlaying = true;
+        playBtn.textContent = "⏹ Stop Stream";
+      }).catch(() => {});
+    }
 
-function resetStream() {
-  player.removeAttribute("src");
-  player.load();
-}
+    function stopStream() {
+      isPlaying = false;
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+      playBtn.textContent = "▶ Listen Live";
+    }
 
-player.addEventListener("play", loadStream);
-player.addEventListener("pause", resetStream);
-player.addEventListener("error", () => {
-  resetStream();
-  loadStream();
-});
-player.addEventListener("stalled", () => {
-  resetStream();
-  loadStream();
-});
+    playBtn.addEventListener("click", () => {
+      if (!isPlaying) {
+        startStream();
+      } else {
+        stopStream();
+      }
+    });
+
+    player.addEventListener("error", () => {
+      if (isPlaying) startStream();
+    });
+
+    player.addEventListener("stalled", () => {
+      if (isPlaying) startStream();
+    });
+
 
   </script>
 </body>
