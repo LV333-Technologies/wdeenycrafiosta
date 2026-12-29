@@ -204,7 +204,7 @@
   <script>
     const mountId = "8br78fp6rrhvv";
     const ticker = document.getElementById("now-playing");
-    const eventSource = new EventSource(`https://zeno.fm{8br78fp6rrhvv}`);
+    const eventSource = new EventSource(`https://api.zeno.fm/mounts/metadata/subscribe/8br78fp6rrhvv`);
 
     eventSource.onmessage = function(event) {
       const data = JSON.parse(event.data);
