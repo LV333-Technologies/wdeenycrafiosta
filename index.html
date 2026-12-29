@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WDEE FM | Old Bayside's Variety Station</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+      background: linear-gradient(180deg, #0d1b3e 0%, #1d356b 50%, #0b132b 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #14213d;
+      border: 3px solid #00f5d4;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0, 245, 212, 0.35);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff007f, #7b2cbf, #00bbf9);
+      padding: 28px 20px;
+      text-align: center;
+      border-bottom: 3px solid #00f5d4;
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 0px #000000;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      text-shadow: 1px 1px 0px #000000;
+    }
+
+    .ticker {
+      background: #000000;
+      color: #00f5d4;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      border-bottom: 2px solid #00f5d4;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    main {
+      padding: 24px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .card {
+      background: #1b2a4a;
+      border: 2px solid #4cc9f0;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .card h2 {
+      color: #00f5d4;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      border-bottom: 1px dashed #4cc9f0;
+      padding-bottom: 6px;
+    }
+
+    .player-box {
+      text-align: center;
+    }
+
+    .player-box p {
+      margin-bottom: 14px;
+      color: #e0fbfc;
+    }
+
+    audio {
+      width: 100%;
+      max-width: 500px;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .stream-note {
+      font-size: 0.85rem;
+      color: #adb5bd;
+      margin-top: 8px;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 650px) {
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    ul li {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    ul li:last-child {
+      border-bottom: none;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 18px;
+      background: #ff007f;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+    }
+
+    .btn:hover {
+      background: #d90429;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      background: #0b132b;
+      font-size: 0.85rem;
+      color: #adb5bd;
+      border-top: 2px solid #00f5d4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>WDEE FM</h1>
+      <p>Variety Hits from the 50s to the 2000s &amp; Today • Old Bayside, Queens, NY</p>
+    </header>
+
+    <div class="ticker">
+      ON AIR NOW: Streaming 24/7 via Zeno.FM • English, Spanish &amp; Japanese Variety Mix
+    </div>
+
+    <main>
+      <section class="card player-box">
+        <h2>Listen Live</h2>
+        <p>Click play below to tune in to WDEE FM live.</p>
+        <!-- Replace YOUR_ZENO_STREAM_URL below with your direct Zeno.FM stream link -->
+        <audio controls preload="none">
+          <source src="YOUR_ZENO_STREAM_URL" type="audio/mpeg" />
+          Your browser does not support the audio player.
+        </audio>
+        <p class="stream-note">
+          Tip: Paste your direct Zeno.FM stream URL (ending in <code>/source</code> or your mount link) into the code above.
+        </p>
+      </section>
+
+      <div class="grid-two">
+        <section class="card">
+          <h2>About WDEE FM</h2>
+          <p>
+            Broadcasting out of Old Bayside, Queens, WDEE FM brings you an eclectic variety mix spanning the 1950s through the 2000s and today, featuring hits in English, Spanish, and Japanese.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Station Highlights</h2>
+          <ul>
+            <li><strong>Decades:</strong> 50s, 60s, 70s, 80s, 90s, 2K &amp; Today</li>
+            <li><strong>Languages:</strong> English, Spanish, Japanese</li>
+            <li><strong>Location:</strong> Old Bayside, Queens, NY</li>
+            <li><strong>Directories:</strong> Zeno.FM, Online Radio Box, myTuner</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Music Submissions &amp; Contact</h2>
+        <p>
+          Independent artists and bands can submit tracks for airplay consideration on WDEE FM. Send your artist name, song title, and MP3 file to our station inbox.
+        </p>
+        <a class="btn" href="mailto:1234dede3@https://gmail.com">Submit a Track</a>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 WDEE FM (Wedee5133fm) • Old Bayside, Queens, NY
+    </footer>
+  </div>
+</body>
+</html>
