@@ -162,11 +162,8 @@
       <section class="card player-box">
         <h2>Listen Live</h2>
         <p>Click play below to tune in to WDEE FM live.</p>
-        <audio controls preload="none">
-          <source src="https://stream.zeno.fm/8br78fp6rrhvv" type="audio/mpeg" />
-          Your browser does not support the audio player.
-        </audio>
-      </section>
+               <audio id="radio-player" controls preload="none"></audio>
+               </section>
 
       <div class="grid-two">
         <section class="card">
@@ -216,6 +213,34 @@
     eventSource.onerror = function() {
       ticker.textContent = "ON AIR NOW: Streaming 24/7 via Zeno.FM • English, Spanish & Japanese Variety Mix";
     };
+
+    const player = document.getElementById("radio-player");
+const streamUrl = "https://stream.zeno.fm/8br78fp6rrhvv";
+
+function loadStream() {
+  if (!player.src) {
+    player.src = streamUrl + "?nocache=" + Date.now();
+    player.load();
+    player.play().catch(() => {});
+  }
+}
+
+function resetStream() {
+  player.removeAttribute("src");
+  player.load();
+}
+
+player.addEventListener("play", loadStream);
+player.addEventListener("pause", resetStream);
+player.addEventListener("error", () => {
+  resetStream();
+  loadStream();
+});
+player.addEventListener("stalled", () => {
+  resetStream();
+  loadStream();
+});
+
   </script>
 </body>
 </html>
