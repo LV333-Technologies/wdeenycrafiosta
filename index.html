@@ -216,25 +216,27 @@
       ticker.textContent = "ON AIR NOW: Streaming 24/7 via Zeno.FM • English, Spanish & Japanese Variety Mix";
     };
 
-      const player = document.getElementById("radio-player");
+    const player = document.getElementById("radio-player");
     const playBtn = document.getElementById("play-btn");
-    const streamUrl = "https://stream.zeno.fm/8br78fp6rrhvv";
+    const streamUrl = "https://" + "stream.zeno.fm" + "/8br78fp6rrhvv";
     let isPlaying = false;
 
     function startStream() {
-      player.src = streamUrl + "?nocache=" + Date.now();
-      player.load();
+      playBtn.textContent = "⏳ Connecting...";
+      player.src = streamUrl;
       player.play().then(() => {
         isPlaying = true;
         playBtn.textContent = "⏹ Stop Stream";
-      }).catch(() => {});
+      }).catch(() => {
+        isPlaying = false;
+        playBtn.textContent = "▶ Listen Live";
+      });
     }
 
     function stopStream() {
       isPlaying = false;
       player.pause();
-      player.removeAttribute("src");
-      player.load();
+      player.src = "";
       playBtn.textContent = "▶ Listen Live";
     }
 
@@ -243,6 +245,12 @@
         startStream();
       } else {
         stopStream();
+      }
+    });
+
+    player.addEventListener("error", () => {
+      if (isPlaying) {
+        setTimeout(startStream, 1500);
       }
     });
 
